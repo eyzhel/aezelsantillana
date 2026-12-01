@@ -10,6 +10,29 @@ var PLAY = [
     features: ["Families browse suppliers by category and by province, and every listing shows prices, packages and photos up front. An inquiry goes to the supplier in a couple of taps. Suppliers sign in with Facebook or Google, claim their profile and keep it up to date, and the basic listing stays free. Until launch, suppliers join through a waitlist on the coming soon page."],
     direction: ["The look is warm and homey, built on cream, terracotta and mustard, so it feels closer to a family gathering than a corporate marketplace. It's designed phone first, because most families will arrive from Facebook on their phones, and the listings put the price and the inquiry button where a thumb can reach them."],
     reflection: ["I'm building it on my own with Claude Code, one feature per session: the waitlist, the directory, inquiries, supplier accounts, and next the admin pages. Designing and shipping in the same sitting has changed how I prototype. The real test comes in early 2027, when families start using it."] },
+  { title: "AI Characters", kind: "AI character design", coverImg: "images/playground/ai-characters-hero.webp",
+    hero: { src: "images/playground/ai-characters-hero.webp", alt: "The locked faces of Yumi, Nana and Joy side by side" },
+    line: "Three AI influencers with fixed faces, their own personalities and their own niches, built to see if synthetic characters can grow a real audience.",
+    status: "Ongoing, posting on Instagram and Facebook", tools: "Higgsfield, Claude, Meta Insights", year: "2026",
+    sections: [
+      ["Concept", ["A small cast of AI influencers, each with a fixed face, a personality and a content niche. They're built to test whether synthetic characters can grow a real audience on Instagram and Facebook."]],
+      ["Why I Built It", ["I wanted to learn AI image and video generation end to end. That meant designing the characters, keeping their faces consistent, writing scripts and testing what audiences respond to."]],
+      ["Meet the Characters", [
+        "Yumi Volkova: a fashion and dating-advice creator with a warm, witty voice. Her content covers outfit checks, first-date looks and \u201cAsk Yumi\u201d relationship tips.",
+        "Nana: a tech and gadget creator who makes VR, XR glasses, EVs and robots feel fun and easy to understand.",
+        "Joy: a relatable mom creator sharing gentle-parenting moments and chaotic home-life humor with her husband Matt and their toddler."],
+        [{ src: "images/playground/ai-characters-yumi.webp", alt: "Yumi's locked face: long dark-chestnut hair with soft bangs, grey-green eyes, white turtleneck", cap: "Yumi Volkova" },
+         { src: "images/playground/ai-characters-nana.webp", alt: "Nana's locked face: silver pixie cut with an electric-blue streak, white headphones around her neck", cap: "Nana" },
+         { src: "images/playground/ai-characters-joy.webp", alt: "Joy's locked face: round gold glasses, messy updo with one pink hair roller, mauve t-shirt", cap: "Joy" }]],
+      ["Character Sheets & Prompts", ["Each character starts with a locked-face reference and a written character sheet covering face, hair, style, personality and voice. Every image and reel prompt reuses the same face description, so the character stays identical across outfits, locations and scenes."],
+        [{ src: "images/playground/ai-characters-nana-sheet.webp", alt: "Nana's character sheet: full body, side profile and front view in an iridescent bomber jacket", cap: "Nana's character sheet: full body, profile and front" }],
+        { href: "files/ai-characters-prompts.docx", label: "Download the prompt pack (.docx)" }],
+      ["Tools I Used", ["Higgsfield (Seedream 5 Pro, Soul, Genjutsu and video models) for images and reels, Claude for scripts, prompts and analytics, and Meta Insights for performance data."]],
+      ["Design Direction", ["Each character has her own visual world. Yumi gets soft, editorial and romantic. Nana gets clean, futuristic and city-lit. Joy gets warm, cozy and lived-in. The aim is photorealistic, phone-camera content that feels native to the feed rather than obviously AI."]],
+      ["Results & Reflection", [
+        "Comparing the characters' insights showed which personalities and formats earn the most reach and engagement. In the first two weeks, Yumi reached the most people, about 3,800 views, while Nana got people to act: about 9 interactions per 1,000 views against Yumi's 3, and the first signs of a returning audience.",
+        "The biggest lesson was that face consistency and a clear niche matter more than visual polish. Next, I'm working toward monetizing the strongest character."]]
+    ] },
   { title: "Wolf in halftone", kind: "3D · WebGL", line: "Placeholder for a low-poly character study." },
   { title: "Signal garden", kind: "Generative", line: "Placeholder for a generative pattern experiment." },
   { title: "Pocket synth", kind: "Vibe-coded app", line: "Placeholder for a small browser instrument." },
@@ -30,6 +53,11 @@ function makeCover(i, w, h) {
   var c = document.createElement("canvas"); c.width = w || 480; c.height = h || 300; var g = c.getContext("2d"), p = PLAY[i];
   g.scale(c.width / 480, c.height / 300);
   if (p && p.cover === "salo") return saloCover(c, g);
+  if (p && p.coverImg) {
+    g.fillStyle = "#141414"; g.fillRect(0, 0, 480, 300);
+    var im = new Image(); im.onload = function () { var s = Math.max(480 / im.width, 300 / im.height), w = im.width * s, h = im.height * s; g.drawImage(im, (480 - w) / 2, (300 - h) / 2, w, h); };
+    im.src = p.coverImg; return c;
+  }
   var sd = 97 + i * 131; function R() { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; }
     var pal = PAL[i % PAL.length], gr = g.createLinearGradient(0, 0, 480, 300); gr.addColorStop(0, pal[0]); gr.addColorStop(1, pal[1]);
     g.fillStyle = gr; g.fillRect(0, 0, 480, 300);

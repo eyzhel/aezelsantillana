@@ -205,7 +205,7 @@ var PROJECTS = [
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
   }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }) : null;
   function card(p, n) {
-    if (!p) { var ph = ""; try { ph = makeCover((n * 5) % PLAY.length, 800, 800).toDataURL("image/jpeg", .86); } catch (e) {}
+    if (!p) { var ph = ""; try { var pool = PLAY.map(function (x, k) { return k; }).filter(function (k) { return !PLAY[k].coverImg; }); ph = makeCover(pool[(n * 5) % pool.length], 800, 800).toDataURL("image/jpeg", .86); } catch (e) {}
       return '<div class="fw__item fw__item--soon"><span class="fw__media">' + (ph ? '<img src="' + ph + '" alt="Placeholder image" decoding="async">' : '<span class="fw__ph">Project ' + n + '</span>') + '</span>' +
       '<span class="fw__row"><span class="fw__title">Project name <em>Soon</em></span><span class="fw__year"></span></span>' +
       '<span class="fw__sum">A short line on the brief and what changed.</span></div>'; }
