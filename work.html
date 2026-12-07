@@ -96,12 +96,14 @@ main { position: relative; z-index: 1; padding: clamp(120px, 20vh, 200px) max(16
     linear-gradient(#262626, #262626) 100% 62% / 30% 30% no-repeat,
     linear-gradient(rgba(139,92,246,.5), rgba(139,92,246,.5)) 0 100% / 24% 6% no-repeat; }
 .fw__nda-logo { position: relative; z-index: 1; width: 52%; aspect-ratio: 397 / 96; background: center / contain no-repeat; opacity: .7; transition: opacity .4s ease; }
-.fw__item:hover .fw__nda-logo { opacity: .95; }
+.fw__item--nda:hover .fw__title { color: inherit; }
+.fw__req { display: inline-block; margin-top: 1.25rem; }
+.mbtn--s { padding: 13px 20px; font-size: 11px; }
 .fw__lock { position: absolute; z-index: 1; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; background: rgba(10,10,10,.78);
   box-shadow: inset 0 0 0 1px #2A2A2A; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
 .fw__lock svg { color: var(--accent); }
 .fw__nda-cta { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 16px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); transition: color .3s ease; }
-.fw__item:hover .fw__nda-cta { color: #fff; }
+
 /* reveal on scroll */
 .fw-anim .fw__media { clip-path: inset(14% 0 0 0); opacity: 0; transition: clip-path 1.2s cubic-bezier(.22,.75,.3,1), opacity .9s ease; }
 .fw-anim .fw__media img { scale: 1.14; transition: transform 1.1s cubic-bezier(.22,.75,.3,1), scale 1.6s cubic-bezier(.22,.75,.3,1); }
@@ -174,7 +176,7 @@ main { position: relative; z-index: 1; padding: clamp(120px, 20vh, 200px) max(16
     <div>
       <p class="private__tag">Private · under confidentiality</p>
       <h3>Confidential projects, shared on request.</h3>
-      <p>Some of my projects are under confidentiality, so they aren't published here. I walk through them in interviews, or send a password-protected link on request.</p>
+      <p>Some of my projects are under confidentiality, so they aren't published here. I walk through them live during interviews.</p>
     </div>
     <span class="glow"><a class="mbtn" href="index.html#contact"><span>Request access</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></span>
   </div>
@@ -204,7 +206,7 @@ var PROJECTS = [
     summary: "A registration flow and dashboard for an online tutoring academy, where students and parents sign up, choose courses and classes, and pay in one guided path." },
   /* confidential: card only, no case study page; links to the contact form */
   { slug: "malaysia-airlines", title: "Malaysia Airlines", year: "", logo: "images/clients/malaysia-airlines.png", confidential: true, tags: ["Confidential", "Under NDA"],
-    summary: "This project is under a non-disclosure agreement, so it isn't published here. I can walk you through it in an interview or share it on request." }
+    summary: "This project is under a non-disclosure agreement, so it isn't published here. I walk through it live during interviews." }
 ];
 (function () {
   "use strict";
@@ -231,13 +233,14 @@ var PROJECTS = [
       return '<div class="fw__item fw__item--soon"><span class="fw__media">' + (ph ? '<img src="' + ph + '" alt="Placeholder image" decoding="async">' : '<span class="fw__ph">Project ' + n + '</span>') + '</span>' +
       '<span class="fw__row"><span class="fw__title">Project name <em>Soon</em></span><span class="fw__year"></span></span>' +
       '<span class="fw__sum">A short line on the brief and what changed.</span></div>'; }
-    if (p.confidential) return '<a class="fw__item fw__item--nda" href="index.html#contact" aria-label="' + esc(p.title) + ', confidential project. Request access">' +
+    if (p.confidential) return '<div class="fw__item fw__item--nda">' +
       '<span class="fw__media fw__nda"><span class="fw__lock"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Confidential · NDA</span>' +
       '<span class="fw__nda-logo" style="background-image:url(' + esc(p.logo) + ')" aria-hidden="true"></span>' +
-      '<span class="fw__nda-cta">Details on request ↗</span></span>' +
+      '<span class="fw__nda-cta">Shown during interviews</span></span>' +
       '<span class="fw__row"><span class="fw__title">' + esc(p.title) + '</span><span class="fw__year">' + esc(p.year) + '</span></span>' +
       '<span class="fw__tags">' + esc(p.tags.join(" · ")) + '</span>' +
-      '<span class="fw__sum">' + esc(p.summary) + '</span></a>';
+      '<span class="fw__sum">' + esc(p.summary) + '</span>' +
+      '<span class="glow fw__req"><a class="mbtn mbtn--s" href="index.html#contact"><span>Request access</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></span></div>';
     return '<a class="fw__item" href="project.html?p=' + encodeURIComponent(p.slug) + '">' +
       '<span class="fw__media"><img src="' + esc(p.img) + '" alt="' + esc(p.title) + ' project" loading="lazy" decoding="async"></span>' +
       '<span class="fw__row"><span class="fw__title">' + esc(p.title) + '</span><span class="fw__year">' + esc(p.year) + '</span></span>' +
