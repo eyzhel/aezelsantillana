@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Wolf Scroll Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,7 +203,7 @@ nav.lbl { display: flex; gap: 22px; }
 a.scr { color: inherit; text-decoration: none; }
 .scr { pointer-events: auto; cursor: pointer; transition: color .25s ease; }
 .scr:hover, .scr:focus-visible { color: var(--ink); }
-nav.lbl { pointer-events: auto; font-family: var(--label); }
+nav.lbl { pointer-events: auto; font-family: var(--label); font-size: 13px; }
 /* typing roles under the name */
 .type { display: flex; align-items: center; height: 1.7em; color: var(--ink); }   /* fixed height: the line never collapses while a word is erased */
 .hud .row:last-child { align-items: flex-end; }
@@ -957,3 +958,5 @@ document.querySelectorAll('.stat__n[data-since]').forEach(el => {
   els.forEach(el => io.observe(el));
 })();
 </script>
+
+</body></html>

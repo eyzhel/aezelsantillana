@@ -33,12 +33,12 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--m
 .logo svg { display: block; height: 28px; width: auto; }
 .logo a:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 .menu { display: flex; gap: 44px; }
-.menu a { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color .25s ease; }
+.menu a { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color .25s ease; }
 .menu a:hover, .menu a:focus-visible, .menu a[aria-current="page"] { color: var(--ink); }
 .menu a[aria-current="page"] i { color: var(--accent); }
 .menu i { font-style: normal; }
 .menu b { color: var(--ink); font-weight: 400; }
-@media (max-width: 640px) { .menu { gap: 18px; } .menu a { font-size: 10px; } .menu .hide-s { display: none; } }
+@media (max-width: 640px) { .menu { gap: 18px; } .menu a { font-size: 11px; } .menu .hide-s { display: none; } }
 main { position: relative; z-index: 1; padding: clamp(120px, 20vh, 200px) max(16px, 6vw) 0; }
 /* head */
 .kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
@@ -168,8 +168,9 @@ main.pg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; 
   var cv = document.getElementById("wall"), ctx = cv.getContext("2d");
   var dpr, W, H, cols = [], cells = [], t0 = performance.now(), switches = 0;
   var seed = 11; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-  /* ---- placeholder covers, drawn once ---- */
-  var covers = PLAY.map(function (p, i) { return makeCover(i); });
+  /* ---- covers, drawn once per card shape so images fit the card instead of stretching ---- */
+  var coverCache = {};
+  function cover(i, ar) { var key = i + "@" + ar.toFixed(2); return coverCache[key] || (coverCache[key] = makeCover(i, 640, Math.round(640 / ar))); }
   /* ---- layout: columns of tiles, each column drifts up or down and loops ---- */
   function layout() {
     dpr = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight;
@@ -219,11 +220,11 @@ main.pg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; 
       var y = cellY(c); if (y > H || y + c.h < 0) return;
       if (anim && c === anim.cell) return;
       c.glow += ((c === hover ? 1 : 0) - c.glow) * .2;
-      var px = 1, src = covers[c.img], a = c.dark ? .2 : .82;
+      var px = 1, src = cover(c.img, c.w / c.h), a = c.dark ? .2 : .82;
       if (c.next >= 0) {
         c.t += dt / (calm ? .01 : 1.3);
-        if (c.t < .5) px = 1 + c.t * 2 * 22; else { src = covers[c.next]; px = 1 + (1 - c.t) * 2 * 22; }
-        if (c.t >= 1) { c.img = c.next; c.next = -1; c.dark = Math.random() < .3; px = 1; src = covers[c.img]; }
+        if (c.t < .5) px = 1 + c.t * 2 * 22; else { src = cover(c.next, c.w / c.h); px = 1 + (1 - c.t) * 2 * 22; }
+        if (c.t >= 1) { c.img = c.next; c.next = -1; c.dark = Math.random() < .3; px = 1; src = cover(c.img, c.w / c.h); }
       }
       a = a + (1 - a) * c.glow;
       if (dim) a *= 1 - dim * .9;
@@ -248,7 +249,7 @@ main.pg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; 
     var a = anim, t = Math.min(1, (now - a.t0) / a.dur), e = ease(t);
     a.dim = e;
     var r = { x: a.from.x + (a.to.x - a.from.x) * e, y: a.from.y + (a.to.y - a.from.y) * e, w: a.from.w + (a.to.w - a.from.w) * e, h: a.from.h + (a.to.h - a.from.h) * e };
-    drawPix(covers[a.img], r.x, r.y, r.w, r.h, t > .97 ? 1 : 2 + (1 - e) * 40, 1);
+    drawPix(cover(a.img, 1.6), r.x, r.y, r.w, r.h, t > .97 ? 1 : 2 + (1 - e) * 40, 1);
     if (t >= 1 && !a.went) { a.went = true; location.href = "play.html?p=" + String(a.img + 1).padStart(2, "0"); }
   }
   cv.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });

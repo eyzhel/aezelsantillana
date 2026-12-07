@@ -10,6 +10,28 @@ var PLAY = [
     features: ["Families browse suppliers by category and by province, and every listing shows prices, packages and photos up front. An inquiry goes to the supplier in a couple of taps. Suppliers sign in with Facebook or Google, claim their profile and keep it up to date, and the basic listing stays free. Until launch, suppliers join through a waitlist on the coming soon page."],
     direction: ["The look is warm and homey, built on cream, terracotta and mustard, so it feels closer to a family gathering than a corporate marketplace. It's designed phone first, because most families will arrive from Facebook on their phones, and the listings put the price and the inquiry button where a thumb can reach them."],
     reflection: ["I'm building it on my own with Claude Code, one feature per session: the waitlist, the directory, inquiries, supplier accounts, and next the admin pages. Designing and shipping in the same sitting has changed how I prototype. The real test comes in early 2027, when families start using it."] },
+  { title: "AI Characters", kind: "AI experiment", cover: "img", coverSrc: "images/playground/ai-characters-cover.webp",
+    coverAlt: "Joy, Nana and Yumi Volkova, three AI influencer characters made with Higgsfield",
+    gallery: [{ src: "images/playground/ai-characters-yumi.webp", alt: "Yumi Volkova, an AI character made with Higgsfield" },
+              { src: "images/playground/ai-characters-nana.webp", alt: "Nana, an AI character made with Higgsfield" },
+              { src: "images/playground/ai-characters-joy.webp", alt: "Joy, an AI character made with Higgsfield" }],
+    line: "A small cast of AI influencers, each with a fixed face, a personality and a content niche.",
+    status: "Ongoing", tools: "Higgsfield, Claude, Meta Insights",
+    sections: [
+      { t: "Concept", body: ["A small cast of AI influencers, each with a fixed face, a personality and a content niche. They're built to test whether synthetic characters can grow a real audience on Instagram and Facebook."] },
+      { t: "Why I Built It", body: ["I wanted to learn AI image and video generation end to end. That meant designing the characters, keeping their faces consistent, writing scripts and testing what audiences respond to."] },
+      { t: "Meet the Characters", gallery: true, list: [
+        "Yumi Volkova: a fashion and dating-advice creator with a warm, witty voice. Her content covers outfit checks, first-date looks and \u201cAsk Yumi\u201d relationship tips.",
+        "Nana: a tech and gadget creator who makes VR, XR glasses, EVs and robots feel fun and easy to understand.",
+        "Joy: a relatable mom creator sharing gentle-parenting moments and chaotic home-life humor with her husband Matt and their toddler."] },
+      { t: "Character Sheets & Prompts", body: ["Each character starts with a locked-face reference and a written character sheet covering face, hair, style, personality and voice. Every image and reel prompt reuses the same face description, so the character stays identical across outfits, locations and scenes."],
+        download: { href: "downloads/ai-characters-prompts.pdf", label: "Download the character prompts (PDF)" },
+        media: [{ src: "images/playground/ai-characters-yumi-sheet.webp", alt: "Yumi Volkova master sheet: close-up portrait, full body front and full body back" },
+                { src: "images/playground/ai-characters-nana-sheet.webp", alt: "Nana master sheet: close-up portrait, full body front and full body back" },
+                { src: "images/playground/ai-characters-joy-sheet.webp", alt: "Joy master sheet: close-up portrait, full body front and full body back" }] },
+      { t: "Tools I Used", body: ["Higgsfield (Seedream 5 Pro, Soul, Genjutsu and video models) for images and reels, Claude for scripts, prompts and analytics, and Meta Insights for performance data."] },
+      { t: "Design Direction", body: ["Each character has her own visual world. Yumi gets soft, editorial and romantic. Nana gets clean, futuristic and city-lit. Joy gets warm, cozy and lived-in. The aim is photorealistic, phone-camera content that feels native to the feed rather than obviously AI."] },
+      { t: "Results & Reflection", body: ["Comparing the characters' insights showed which personalities and formats earn the most reach and saves. The biggest lesson was that face consistency and a clear niche matter more than visual polish. Next, I'm working toward monetizing the strongest character."] }] },
   { title: "Wolf in halftone", kind: "3D · WebGL", line: "Placeholder for a low-poly character study." },
   { title: "Signal garden", kind: "Generative", line: "Placeholder for a generative pattern experiment." },
   { title: "Pocket synth", kind: "Vibe-coded app", line: "Placeholder for a small browser instrument." },
@@ -23,13 +45,18 @@ var PLAY = [
   { title: "Grid lab", kind: "Layout study", line: "Placeholder for editorial grid explorations." },
   { title: "Pixel pets", kind: "Character design", line: "Placeholder for a set of pixel characters." }
 ];
-/* generated placeholder cover for experiment i, drawn on a 480x300 design grid at any size */
+/* cover for experiment i at any size and shape: drawn on a 480x300 design grid, fitted without stretching */
 var PAL = [["#5400D2", "#8B5CF6"], ["#1B1B2E", "#5F77FF"], ["#E1275B", "#5400D2"], ["#0F0F14", "#2A2A3A"], ["#5F77FF", "#B7C4FF"], ["#16161C", "#8B5CF6"],
              ["#2B0A57", "#E1275B"], ["#101018", "#3B3B52"], ["#8B5CF6", "#F0EAFF"], ["#0B1A2E", "#5F77FF"], ["#1A1A1A", "#4A4A4A"], ["#3A0CA3", "#5F77FF"]];
 function makeCover(i, w, h) {
   var c = document.createElement("canvas"); c.width = w || 480; c.height = h || 300; var g = c.getContext("2d"), p = PLAY[i];
-  g.scale(c.width / 480, c.height / 300);
-  if (p && p.cover === "salo") return saloCover(c, g);
+  var ar = c.width / c.height;
+  /* real images: wide cards use the cover, square and tall cards use one of the gallery portraits (top-anchored so faces stay in) */
+  if (p && p.cover === "img") { var tall = ar < 1.2 && p.gallery && p.gallery.length; return imgCover(c, g, tall ? p.gallery[(ar < .9 ? 2 : 1) % p.gallery.length].src : p.coverSrc, tall ? .18 : .5); }
+  /* logo covers: brand colour fills the card, the 480x300 design is fitted inside so the logo never crops or stretches */
+  if (p && p.cover === "salo") { g.fillStyle = "#b8532f"; g.fillRect(0, 0, c.width, c.height); var k0 = Math.min(c.width / 480, c.height / 300); g.translate((c.width - 480 * k0) / 2, (c.height - 300 * k0) / 2); g.scale(k0, k0); return saloCover(c, g); }
+  /* generated covers: the 480x300 design scaled evenly to cover the card (no stretching) */
+  var k1 = Math.max(c.width / 480, c.height / 300); g.translate((c.width - 480 * k1) / 2, (c.height - 300 * k1) / 2); g.scale(k1, k1);
   var sd = 97 + i * 131; function R() { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; }
     var pal = PAL[i % PAL.length], gr = g.createLinearGradient(0, 0, 480, 300); gr.addColorStop(0, pal[0]); gr.addColorStop(1, pal[1]);
     g.fillStyle = gr; g.fillRect(0, 0, 480, 300);
@@ -57,5 +84,16 @@ function saloCover(c, g) {
   g.save(); g.translate((480 - w) / 2, (300 - h) / 2); g.scale(sc, sc); g.fillStyle = "#ffffff";
   SALO_LOGO.forEach(function (d) { g.fill(new Path2D(d)); });
   g.restore();
+  return c;
+}
+
+/* image cover: dark fill until the picture loads, then the picture drawn in place (cover-fit), so canvases already on the wall update themselves */
+var COVER_IMGS = {};
+function imgCover(c, g, src, fy) {
+  g.fillStyle = "#141414"; g.fillRect(0, 0, c.width, c.height); if (fy == null) fy = .5;
+  var im = COVER_IMGS[src]; if (!im) { im = COVER_IMGS[src] = new Image(); im.src = src; }
+  function draw() { var s = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(im, (c.width - w) / 2, (c.height - h) * fy, w, h); }
+  if (im.complete && im.naturalWidth) draw(); else im.addEventListener("load", draw);
   return c;
 }
