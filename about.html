@@ -362,5 +362,39 @@ main.ap { padding-top: clamp(120px, 18vh, 180px); }
   requestAnimationFrame(frame);
 })();
 </script>
+<script>
+/* menu text scramble on hover, the same as the landing page: letters shuffle, then settle left to right (numbers and spaces stay put) */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  document.querySelectorAll('.menu a').forEach(function (el) {
+    var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (n.nodeValue.trim()) nodes.push({ n: n, t: n.nodeValue });
+    if (!nodes.length) return;
+    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    var total = nodes.reduce(function (s, x) { return s + x.t.length; }, 0), raf = 0;
+    function run() {
+      cancelAnimationFrame(raf);
+      var start = performance.now(), dur = 400, lastSwap = 0;
+      function tick(now) {
+        var k = Math.min(1, (now - start) / dur), settled = Math.floor(k * total);
+        if (now - lastSwap < 60 && k < 1) { raf = requestAnimationFrame(tick); return; }
+        lastSwap = now; var idx = 0;
+        nodes.forEach(function (x) {
+          var out = '';
+          for (var i = 0; i < x.t.length; i++, idx++) {
+            var c = x.t[i];
+            out += (k >= 1 || idx < settled || /[\s\/0-9.]/.test(c)) ? c : (c === c.toLowerCase() ? CH[(Math.random() * 26) | 0].toLowerCase() : CH[(Math.random() * 26) | 0]);
+          }
+          x.n.nodeValue = out;
+        });
+        if (k < 1) raf = requestAnimationFrame(tick);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    el.addEventListener('pointerenter', run); el.addEventListener('focus', run);
+  });
+})();
+</script>
 </body>
 </html>
