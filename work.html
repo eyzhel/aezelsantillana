@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All work · Aezel Santillana</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="All projects by Aezel Santillana, Senior UI/UX Designer.">
 <style>
 :root {
@@ -68,7 +69,7 @@ main { position: relative; z-index: 1; padding: clamp(120px, 20vh, 200px) max(16
 .fw__row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1.15rem; }
 .fw__title { font-family: var(--display); font-weight: 600; font-size: clamp(1.1rem, .95rem + .5vw, 1.4rem); letter-spacing: -.02em; transition: color .3s; }
 .fw__item:hover .fw__title { color: var(--accent); }
-.fw__title em { font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-left: 10px; vertical-align: middle; }
+.fw__title em { font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-left: 10px; vertical-align: middle; }
 .fw__year { color: var(--muted); font-size: .72rem; letter-spacing: .08em; white-space: nowrap; }
 .fw__tags { display: block; margin-top: .55rem; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #6A6A6A; }
 .fw__sum { display: block; margin-top: .5rem; color: var(--muted); font-size: var(--body); line-height: 1.6; }
@@ -100,7 +101,7 @@ main { position: relative; z-index: 1; padding: clamp(120px, 20vh, 200px) max(16
 .fw__req { display: inline-block; margin-top: 1.25rem; }
 .mbtn--s { padding: 13px 20px; font-size: 11px; }
 .fw__lock { position: absolute; z-index: 1; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; background: rgba(10,10,10,.78);
-  box-shadow: inset 0 0 0 1px #2A2A2A; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+  box-shadow: inset 0 0 0 1px #2A2A2A; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
 .fw__lock svg { color: var(--accent); }
 .fw__nda-cta { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 16px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); transition: color .3s ease; }
 
@@ -115,7 +116,27 @@ main { position: relative; z-index: 1; padding: clamp(120px, 20vh, 200px) max(16
 .private { margin-top: clamp(80px, 14vh, 160px); display: flex; justify-content: space-between; align-items: flex-end; gap: 32px 48px; flex-wrap: wrap;
   border: 1px solid #2A2A2A; background: rgba(15,15,15,.72); backdrop-filter: blur(6px); padding: clamp(28px, 4vw, 56px); }
 .private__tag { margin: 0 0 14px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-.private h3 { margin: 0 0 14px; font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.4vw, 34px); letter-spacing: -.02em; color: #fff; }
+.private h2 { margin: 0 0 14px; font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.4vw, 34px); letter-spacing: -.02em; color: #fff; }
+/* access request: a short form that opens inside the panel */
+.acc { flex: 1 0 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 18px 20px; align-items: start; padding-top: 28px; border-top: 1px solid #222; }
+.acc[hidden] { display: none; }
+.acc .field { display: grid; gap: 8px; }
+.acc label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.acc label small { font-size: inherit; color: #5A5A5A; }
+.acc input { font: inherit; font-family: var(--mono); font-size: var(--body); color: #fff; background: rgba(10,10,10,.75); border: 1px solid #2A2A2A; border-radius: 0; padding: 14px 16px; min-width: 0; transition: border-color .2s ease, box-shadow .2s ease; }
+.acc input::placeholder { color: #555; }
+.acc input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px rgba(139,92,246,.35), 0 0 22px rgba(139,92,246,.25); }
+.acc .field[data-invalid="true"] input { border-color: #E1275B; }
+.acc__err { margin: 0; min-height: 1.2em; font-size: 12px; color: #E1275B; }
+.acc__go { align-self: start; margin-top: 27px; }
+.acc__note { grid-column: 1 / -1; margin: 0; font-size: var(--body); color: var(--muted); }
+.acc__note a { color: var(--accent); }
+.acc__done { flex: 1 0 100%; margin: 0; padding-top: 28px; border-top: 1px solid #222; font-size: var(--body); line-height: 1.6; color: #fff; }
+.acc__done[hidden] { display: none; }
+#access p.acc__err { max-width: none; font-size: 12px; line-height: 1.4; color: #E1275B; }
+#access p.acc__done { max-width: none; color: #fff; }
+#access p.acc__note { max-width: none; }
+@media (max-width: 900px) { .acc { grid-template-columns: minmax(0, 1fr); } .acc__go { margin-top: 0; } }
 .private p:not(.private__tag) { margin: 0; max-width: 60ch; font-size: var(--body); line-height: 1.6; color: var(--muted); }
 /* mechanical button: same as Send message on the home page */
 .mbtn { --c: 10px; position: relative; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; border: 0; background: rgba(10,10,10,.9); color: #fff; text-decoration: none;
@@ -158,7 +179,7 @@ main { position: relative; z-index: 1; padding: clamp(120px, 20vh, 200px) max(16
   <header class="wk__head">
     <p class="kicker">01 Work</p>
     <h1 class="wk__h">Brands, products and interfaces <em>I&rsquo;ve helped bring to life</em>.</h1>
-    <p class="wk__lead">Apps, websites, dashboards and brand identities I've designed for clients around the world.</p>
+    <p class="wk__lead">Apps, websites, dashboards and brand identities I’ve designed for clients around the world.</p>
     <div class="wk__filters" id="workFilters" role="group" aria-label="Filter projects">
       <button type="button" class="wk__tag is-on" data-f="all" aria-pressed="true">All</button>
       <button type="button" class="wk__tag" data-f="uiux" aria-pressed="false">UI/UX</button>
@@ -172,13 +193,21 @@ main { position: relative; z-index: 1; padding: clamp(120px, 20vh, 200px) max(16
     <p class="wk__empty" id="workEmpty" hidden>No projects in this category yet.</p>
   </section>
 
-  <div class="private">
+  <div class="private" id="access">
     <div>
       <p class="private__tag">Private · under confidentiality</p>
-      <h3>Confidential projects, shared on request.</h3>
-      <p>Some of my projects are under confidentiality, so they aren't published here. I walk through them live during interviews.</p>
+      <h2>Confidential projects, shared on request.</h2>
+      <p>Some of my projects are under confidentiality, so they aren’t published here. I walk through them live during interviews.</p>
     </div>
-    <span class="glow"><a class="mbtn" href="index.html#contact"><span>Request access</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></span>
+    <span class="glow"><button class="mbtn" type="button" id="accOpen" aria-expanded="false" aria-controls="accForm"><span>Request access</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></button></span>
+    <form class="acc" id="accForm" novalidate hidden aria-label="Request a walkthrough">
+      <div class="field" id="af-email"><label for="a-email">Work email</label><input id="a-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com"><p class="acc__err" id="ae-email"></p></div>
+      <div class="field" id="af-name"><label for="a-name">Your name</label><input id="a-name" name="name" type="text" autocomplete="name" placeholder="Jane Reyes"><p class="acc__err" id="ae-name"></p></div>
+      <div class="field"><label for="a-co">Company <small>(optional)</small></label><input id="a-co" name="company" type="text" autocomplete="organization" placeholder="Company or team"><p class="acc__err"></p></div>
+      <span class="glow acc__go"><button class="mbtn" type="submit" id="accSend"><span class="mbtn__t">Send request</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></button></span>
+      <p class="acc__note" id="accNote" aria-live="polite"></p>
+    </form>
+    <p class="acc__done" id="accDone" tabindex="-1" hidden>Thanks, your request is in. I’ll email you to set up a time to walk through the work.</p>
   </div>
 
   <footer class="lf">
@@ -240,7 +269,7 @@ var PROJECTS = [
       '<span class="fw__row"><span class="fw__title">' + esc(p.title) + '</span><span class="fw__year">' + esc(p.year) + '</span></span>' +
       '<span class="fw__tags">' + esc(p.tags.join(" · ")) + '</span>' +
       '<span class="fw__sum">' + esc(p.summary) + '</span>' +
-      '<span class="glow fw__req"><a class="mbtn mbtn--s" href="index.html#contact"><span>Request access</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></span></div>';
+      '<span class="glow fw__req"><a class="mbtn mbtn--s" href="#access" data-open-access><span>Request access</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></span></div>';
     return '<a class="fw__item" href="project.html?p=' + encodeURIComponent(p.slug) + '">' +
       '<span class="fw__media"><img src="' + esc(p.img) + '" alt="' + esc(p.title) + ' project" loading="lazy" decoding="async"></span>' +
       '<span class="fw__row"><span class="fw__title">' + esc(p.title) + '</span><span class="fw__year">' + esc(p.year) + '</span></span>' +
@@ -385,6 +414,42 @@ var PROJECTS = [
       raf = requestAnimationFrame(tick);
     }
     el.addEventListener('pointerenter', run); el.addEventListener('focus', run);
+  });
+})();
+</script>
+<script>
+/* confidential access request: opens a short form inside the panel and sends it through Web3Forms (same key as the home contact form) */
+(function () {
+  var open = document.getElementById("accOpen"), form = document.getElementById("accForm"), done = document.getElementById("accDone");
+  if (!open || !form) return;
+  var KEY = "a7965210-9788-43ec-848f-65c40628178d", MAILTO = "hey@aezelsantillana.com";
+  var note = document.getElementById("accNote"), send = document.getElementById("accSend"), label = send.querySelector(".mbtn__t");
+  function show(scroll) {
+    if (!done.hidden) { done.focus(); return; }
+    form.hidden = false; open.setAttribute("aria-expanded", "true"); open.parentNode.hidden = true;
+    if (scroll) document.getElementById("access").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    setTimeout(function () { document.getElementById("a-email").focus({ preventScroll: true }); }, scroll ? 450 : 0);
+  }
+  open.addEventListener("click", function () { if (form.hidden) show(false); else { form.hidden = true; open.setAttribute("aria-expanded", "false"); } });
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-open-access]"); if (a) { e.preventDefault(); show(true); } });
+  function err(f, m) { document.getElementById("af-" + f).dataset.invalid = m ? "true" : "false"; document.getElementById("ae-" + f).textContent = m || ""; }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = { email: form.email.value.trim(), name: form.name.value.trim(), company: form.company.value.trim() }, first = null;
+    var eBad = !v.email ? "Add an email so I can reply." : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email) ? "" : "That email is missing something. Check the @ and the domain.");
+    err("email", eBad); if (eBad) first = "email";
+    err("name", v.name ? "" : "Add your name so I know who’s asking."); if (!v.name && !first) first = "name";
+    if (first) { note.textContent = ""; document.getElementById("a-" + first).focus(); return; }
+    send.disabled = true; label.textContent = "Sending…"; note.textContent = "";
+    var msg = v.name + (v.company ? " from " + v.company : "") + " would like a walkthrough of your confidential projects.\n\nEmail: " + v.email;
+    var mailto = "mailto:" + MAILTO + "?subject=" + encodeURIComponent("Walkthrough request") + "&body=" + encodeURIComponent(msg);
+    fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: KEY, subject: "Confidential work request from " + v.name + (v.company ? " (" + v.company + ")" : ""), from_name: v.name, email: v.email, company: v.company, message: msg }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.success) throw new Error("failed");
+        form.hidden = true; open.parentNode.hidden = true; done.hidden = false; done.focus(); })
+      .catch(function () { send.disabled = false; label.textContent = "Send request";
+        note.innerHTML = "Couldn’t send from here. <a href=\"" + mailto + "\">Open it in your mail app</a> instead."; });
   });
 })();
 </script>

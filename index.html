@@ -1,6 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Wolf Scroll Prototype</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Aezel Santillana, Manila-based Senior UI/UX Designer. Selected work in product, UX research and brand.">
+<title>Aezel Santillana · Senior UI/UX Designer</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
 <style>
@@ -43,7 +48,7 @@ h2.big { font-size: var(--h2); font-weight: 600; line-height: 1.08; max-width: n
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 28px; }
 .card { border: 1px solid var(--rule); background: rgba(10,10,10,.6); backdrop-filter: blur(6px); padding: 20px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color .3s ease; }
 .card:hover { border-color: var(--accent); }
-.card .ph { aspect-ratio: 16/10; border: 1px dashed #2c2c2c; display: grid; place-items: center; color: #3c3c3c; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px;
+.card .ph { aspect-ratio: 16/10; border: 1px dashed #2c2c2c; display: grid; place-items: center; color: #3c3c3c; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px;
   background-image: linear-gradient(#161616 1px, transparent 1px), linear-gradient(90deg, #161616 1px, transparent 1px); background-size: 20px 20px; }
 .card h3 { font-family: var(--display); font-size: 20px; margin: 0 0 6px; letter-spacing: -.01em; }
 .card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
@@ -151,7 +156,7 @@ body.scrolled .cue { opacity: 0; pointer-events: none; }
 .field input::placeholder, .field textarea::placeholder { color: #555; }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px rgba(139,92,246,.35), 0 0 22px rgba(139,92,246,.25); }
 .field[data-invalid="true"] input, .field[data-invalid="true"] textarea { border-color: #E1275B; }
-.field__error { margin: 0; min-height: 1.2em; font-size: 11px; color: #E1275B; }
+.field__error { margin: 0; min-height: 1.2em; font-size: 12px; color: #E1275B; }
 .form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .form__note { margin: 0; font-size: var(--body); color: var(--muted); }
 .form__note a { color: var(--accent); }
@@ -192,6 +197,14 @@ body.scrolled .cue { opacity: 0; pointer-events: none; }
 .top .logo .mark { pointer-events: auto; display: inline-block; line-height: 0; filter: drop-shadow(0 0 8px #0A0A0A); }
 .top .logo svg { display: block; height: 28px; width: auto; }
 .top .logo .mark:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+/* black strip behind the nav once the page scrolls, same as the inner pages (.top.is-solid there) */
+.top { position: relative; }
+.top::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  top: calc(-1 * (env(safe-area-inset-top, 0px) + 20px)); bottom: -20px;
+  background: rgba(10,10,10,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule);
+  opacity: 0; transition: opacity .3s ease; }
+.top.is-solid::before { opacity: 1; }
 .who { color: var(--ink); }
 /* bigger intro text: name in the display face, roles in mono */
 .who { display: block; font-family: var(--display); font-size: clamp(22px, 2.2vw, 34px); letter-spacing: -.02em; text-transform: none; line-height: 1.1; margin-bottom: 6px; }
@@ -219,7 +232,7 @@ nav.lbl { pointer-events: auto; font-family: var(--label); font-size: 13px; }
 .ctl:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 .fallback[hidden] { display: none; }
 .fallback { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--muted); font-size: 12px; }
-@media (max-width: 640px) { nav.lbl { display: none; } .lbl { font-size: 10px; } .hint { display: none; } }
+@media (max-width: 640px) { nav.lbl { display: none; } .lbl { font-size: 11px; } .hint { display: none; } }
 /* load intro: everything waits in the dark while a scan band reveals the wolf top-down */
 html.intro .hud > *, html.intro .cue { opacity: 0; }
 .hud > *, .cue { transition: opacity .9s ease; }
@@ -269,14 +282,14 @@ html.intro .hud > *, html.intro .cue { opacity: 0; }
   </section>
   <section class="sec clients" id="clients" aria-labelledby="clientsH">
     <p class="kicker">Trusted by</p>
-    <h2 class="clients__h" id="clientsH">Projects and Clients I've worked with</h2>
+    <h2 class="clients__h" id="clientsH">Projects and Clients I’ve worked with</h2>
     <p class="clients__sub">From regional brands in banking and aviation to freelance clients worldwide.</p>
     <ul class="cl__grid" data-pool='[{"f": "99designs", "a": "99designs"}, {"f": "amway", "a": "Amway"}, {"f": "cimb", "a": "CIMB"}, {"f": "digital-assassin", "a": "Digital Assassin"}, {"f": "freelancer", "a": "Freelancer"}, {"f": "kulicke-soffa", "a": "Kulicke & Soffa"}, {"f": "malaysia-airlines", "a": "Malaysia Airlines"}, {"f": "mirror-image-audio", "a": "Mirror Image Audio", "x": "svg"}, {"f": "results-digital", "a": "Results Digital"}, {"f": "scalable-websites", "a": "Scalable Websites"}, {"f": "upwork", "a": "Upwork"}]'><li class="cl__cell" data-pin><img src="images/clients/amway.png" alt="Amway" loading="lazy" decoding="async"></li><li class="cl__cell"><img src="images/clients/cimb.png" alt="CIMB" loading="lazy" decoding="async"></li><li class="cl__cell"><img src="images/clients/malaysia-airlines.png" alt="Malaysia Airlines" loading="lazy" decoding="async"></li><li class="cl__cell"><img src="images/clients/kulicke-soffa.png" alt="Kulicke &amp; Soffa" loading="lazy" decoding="async"></li><li class="cl__cell"><img src="images/clients/upwork.png" alt="Upwork" loading="lazy" decoding="async"></li><li class="cl__cell"><img src="images/clients/99designs.png" alt="99designs" loading="lazy" decoding="async"></li><li class="cl__cell"><img src="images/clients/results-digital.png" alt="Results Digital" loading="lazy" decoding="async"></li><li class="cl__cell"><img src="images/clients/digital-assassin.png" alt="Digital Assassin" loading="lazy" decoding="async"></li></ul>
   </section>
   <section class="sec lc" id="contact" aria-labelledby="contactH">
     <div class="lc__grid">
       <div class="lc__l">
-        <h2 class="lc__h" id="contactH">Let's <em>build</em><br>something <em>great</em>.</h2>
+        <h2 class="lc__h" id="contactH">Let’s <em>build</em><br>something <em>great</em>.</h2>
         <button class="lc__mail" type="button" data-copy="hey@aezelsantillana.com"><span>hey@aezelsantillana.com</span><span class="lc__copied" aria-live="polite"></span></button>
         <ul class="lc__social">
           <li><a href="https://www.linkedin.com/in/aezel-santillana-06a93380" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
@@ -297,7 +310,7 @@ html.intro .hud > *, html.intro .cue { opacity: 0; }
     </footer>
   </section>
 </main>
-<div class="fallback" id="fallback" hidden>WebGL is turned off in this browser, so the 3D wolf can't load.</div>
+<div class="fallback" id="fallback" hidden>WebGL is turned off in this browser, so the 3D wolf can’t load.</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -959,4 +972,10 @@ document.querySelectorAll('.stat__n[data-since]').forEach(el => {
 })();
 </script>
 
+<script>
+/* nav strip: solid once scrolled past 40px */
+(function () { var t = document.querySelector('.hud .top'); if (!t) return;
+  var ns = function () { t.classList.toggle('is-solid', window.scrollY > 40); };
+  window.addEventListener('scroll', ns, { passive: true }); ns(); })();
+</script>
 </body></html>
