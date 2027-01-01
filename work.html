@@ -243,6 +243,8 @@ var PROJECTS = [
     summary: "A registration flow and dashboard for an online tutoring academy, where students and parents sign up, choose courses and classes, and pay in one guided path." },
   /* confidential: card only, no case study page; links to the contact form */
   { slug: "malaysia-airlines", title: "Malaysia Airlines", year: "", logo: "images/clients/malaysia-airlines.png", confidential: true, tags: ["Confidential", "Under NDA"],
+    summary: "This project is under a non-disclosure agreement, so it isn't published here. I walk through it live during interviews." },
+  { slug: "cimb", title: "CIMB", year: "", logo: "images/clients/cimb.png", logoW: "40%", confidential: true, tags: ["Confidential", "Under NDA"],
     summary: "This project is under a non-disclosure agreement, so it isn't published here. I walk through it live during interviews." }
 ];
 (function () {
@@ -272,7 +274,7 @@ var PROJECTS = [
       '<span class="fw__sum">A short line on the brief and what changed.</span></div>'; }
     if (p.confidential) return '<div class="fw__item fw__item--nda">' +
       '<span class="fw__media fw__nda"><span class="fw__lock"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Confidential · NDA</span>' +
-      '<span class="fw__nda-logo" style="background-image:url(' + esc(p.logo) + ')" aria-hidden="true"></span>' +
+      '<span class="fw__nda-logo" style="background-image:url(' + esc(p.logo) + ')' + (p.logoW ? ';width:' + esc(p.logoW) : '') + '" aria-hidden="true"></span>' +
       '<span class="fw__nda-cta">Shown during interviews</span>' +
       '<span class="fw__req"><span class="fw__req-note">Screens stay private under NDA. Request access for a live walkthrough.</span><span class="glow"><a class="mbtn mbtn--s" href="#access" data-open-access><span>Request access</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></span></span></span>' +
       '<span class="fw__row"><span class="fw__title">' + esc(p.title) + '</span><span class="fw__year">' + esc(p.year) + '</span></span>' +
