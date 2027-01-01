@@ -85,7 +85,7 @@ main { position: relative; z-index: 1; padding: clamp(120px, 20vh, 200px) max(16
 @media (max-width: 720px) { .fw { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; row-gap: 3rem; } .fw__item:nth-child(even) { transform: none; } }
 .wk__empty { color: var(--muted); font-size: var(--body); }
 /* confidential (NDA) card: no screens, just a locked panel with the client mark; Request access overlays the panel on hover */
-.fw__nda { display: grid; place-items: center; border: 1px solid #2A2A2A;
+.fw__nda { container-type: inline-size; display: grid; place-items: center; border: 1px solid #2A2A2A;
   background: radial-gradient(60% 60% at 30% 25%, rgba(139,92,246,.22), transparent 70%), radial-gradient(50% 50% at 80% 85%, rgba(95,119,255,.16), transparent 70%), #0E0E0E; }
 .fw__nda::before { content: ""; position: absolute; inset: 12%; filter: blur(9px); opacity: .55; pointer-events: none;
   background:
@@ -100,12 +100,12 @@ main { position: relative; z-index: 1; padding: clamp(120px, 20vh, 200px) max(16
 .fw__item--nda:hover .fw__title { color: inherit; }
 .fw__nda::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(10,10,10,.6); opacity: 0; transition: opacity .35s ease; pointer-events: none; }
 /* Request access sits on the image and shows on hover or keyboard focus; touch screens (no hover) always show it */
-.fw__req { position: absolute; z-index: 2; width: min(80%, 300px); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; left: 50%; top: 50%; translate: -50% -40%; opacity: 0; visibility: hidden; transition: opacity .3s ease, translate .35s cubic-bezier(.22,.75,.3,1), visibility 0s linear .35s; }
+.fw__req { position: absolute; z-index: 2; width: calc(100% - 16px); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; left: 50%; top: 50%; translate: -50% -40%; opacity: 0; visibility: hidden; transition: opacity .3s ease, translate .35s cubic-bezier(.22,.75,.3,1), visibility 0s linear .35s; }
 .fw__nda:hover::after, .fw__nda:focus-within::after { opacity: 1; }
 .fw__nda:hover .fw__req, .fw__nda:focus-within .fw__req { opacity: 1; visibility: visible; translate: -50% -50%; transition-delay: 0s; }
 .fw__nda:hover .fw__nda-logo, .fw__nda:focus-within .fw__nda-logo { opacity: 0; }
 .fw__req .mbtn { white-space: nowrap; }
-.fw__req-note { font-size: 12px; line-height: 1.55; letter-spacing: .02em; color: #D4D4D4; }
+.fw__req-note { font-size: clamp(12.5px, calc((100cqi - 16px) / 24), 16px); letter-spacing: -.01em; line-height: 1.5; color: #E4E4E4; text-wrap: balance; }
 @media (hover: none) { .fw__nda::after { opacity: 1; } .fw__nda .fw__nda-logo { opacity: 0; } .fw__req { opacity: 1; visibility: visible; translate: -50% -50%; } }
 .mbtn--s { padding: 13px 20px; font-size: 11px; }
 .fw__lock { position: absolute; z-index: 1; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; background: rgba(10,10,10,.78);
@@ -274,7 +274,7 @@ var PROJECTS = [
       '<span class="fw__media fw__nda"><span class="fw__lock"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Confidential · NDA</span>' +
       '<span class="fw__nda-logo" style="background-image:url(' + esc(p.logo) + ')" aria-hidden="true"></span>' +
       '<span class="fw__nda-cta">Shown during interviews</span>' +
-      '<span class="fw__req"><span class="fw__req-note">The screens stay private under NDA. Request access and I’ll walk you through it live.</span><span class="glow"><a class="mbtn mbtn--s" href="#access" data-open-access><span>Request access</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></span></span></span>' +
+      '<span class="fw__req"><span class="fw__req-note">Screens stay private under NDA. Request access for a live walkthrough.</span><span class="glow"><a class="mbtn mbtn--s" href="#access" data-open-access><span>Request access</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></span></span></span>' +
       '<span class="fw__row"><span class="fw__title">' + esc(p.title) + '</span><span class="fw__year">' + esc(p.year) + '</span></span>' +
       '<span class="fw__tags">' + esc(p.tags.join(" · ")) + '</span>' +
       '<span class="fw__sum">' + esc(p.summary) + '</span>' +
